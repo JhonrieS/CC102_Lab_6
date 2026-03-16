@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'emp-list' %}">Employees</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ object.ename }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-person-circle"></i> {{ object.ename }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4 fw-bold">Employee ID</dt>
+                                <dd class="col-sm-8">{{ object.empno }}</dd>
+
+                                <dt class="col-sm-4 fw-bold">Name</dt>
+                                <dd class="col-sm-8">{{ object.ename }}</dd>
+
+                                <dt class="col-sm-4 fw-bold">Job Title</dt>
+                                <dd class="col-sm-8"><span class="badge bg-secondary">{{ object.job }}</span></dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4 fw-bold">Salary</dt>
+                                <dd class="col-sm-8 text-success fw-bold">${{ object.sal }}</dd>
+
+                                <dt class="col-sm-4 fw-bold">Department</dt>
+                                <dd class="col-sm-8">{{ object.dept.dname }}</dd>
+
+                                <dt class="col-sm-4 fw-bold">Location</dt>
+                                <dd class="col-sm-8">{{ object.dept.loc }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'emp-update' object.pk %}" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Edit Employee
+                        </a>
+                        <a href="{% url 'emp-delete' object.pk %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Delete Employee
+                        </a>
+                        <a href="{% url 'emp-list' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-folder"></i> Project Assignments</h5>
+                </div>
+                <div class="card-body">
+                    {% if object.assigned_projects.all %}
+                        <ul class="list-group list-group-flush">
+                            {% for assignment in object.assigned_projects.all %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ assignment.project.project_name }}
+                                <span class="badge bg-primary rounded-pill">{{ assignment.role }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted mb-0">No project assignments</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

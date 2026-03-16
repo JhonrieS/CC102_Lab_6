@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2 class="text-primary"><i class="bi bi-link"></i> Project Assignments</h2>
+            <p class="text-muted">Manage employee project assignments</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'assignment-create' %}" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Add New Assignment
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="btn-group" role="group">
+                <a href="{% url 'emp-list' %}" class="btn btn-outline-primary">Employees</a>
+                <a href="{% url 'dept-list' %}" class="btn btn-outline-primary">Departments</a>
+                <a href="{% url 'project-list' %}" class="btn btn-outline-primary">Projects</a>
+                <a href="{% url 'assignment-list' %}" class="btn btn-primary active">Assignments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-list-ul"></i> Assignment List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="bi bi-person"></i> Employee</th>
+                            <th><i class="bi bi-folder"></i> Project</th>
+                            <th><i class="bi bi-briefcase"></i> Role</th>
+                            <th><i class="bi bi-cash"></i> Rate</th>
+                            <th><i class="bi bi-credit-card"></i> Payment Mode</th>
+                            <th><i class="bi bi-calendar"></i> Date Assigned</th>
+                            <th><i class="bi bi-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td><a href="{% url 'assignment-detail' assignment.pk %}" class="text-decoration-none">{{ assignment.employee.ename }}</a></td>
+                            <td>{{ assignment.project.project_name }}</td>
+                            <td><span class="badge bg-info">{{ assignment.role }}</span></td>
+                            <td class="text-success fw-bold">${{ assignment.rate }}</td>
+                            <td>
+                                {% if assignment.mode_of_payment == 'hourly' %}
+                                    <span class="badge bg-primary">Hourly</span>
+                                {% elif assignment.mode_of_payment == 'monthly' %}
+                                    <span class="badge bg-success">Monthly</span>
+                                {% elif assignment.mode_of_payment == 'contractual' %}
+                                    <span class="badge bg-warning">Contractual</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Consultancy</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ assignment.date_assigned|date:"M d, Y" }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a href="{% url 'assignment-update' assignment.pk %}" class="btn btn-outline-warning" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'assignment-delete' assignment.pk %}" class="btn btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="bi bi-info-circle"></i> No assignments found
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

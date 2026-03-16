@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2 class="text-primary"><i class="bi bi-people-fill"></i> Employee Management</h2>
+            <p class="text-muted">Manage your organization's employees</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'emp-create' %}" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Add New Employee
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="btn-group" role="group">
+                <a href="{% url 'emp-list' %}" class="btn btn-primary active">Employees</a>
+                <a href="{% url 'dept-list' %}" class="btn btn-outline-primary">Departments</a>
+                <a href="{% url 'project-list' %}" class="btn btn-outline-primary">Projects</a>
+                <a href="{% url 'assignment-list' %}" class="btn btn-outline-primary">Assignments</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-list-ul"></i> Employee List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th><i class="bi bi-hash"></i> ID</th>
+                            <th><i class="bi bi-person"></i> Name</th>
+                            <th><i class="bi bi-briefcase"></i> Job</th>
+                            <th><i class="bi bi-cash"></i> Salary</th>
+                            <th><i class="bi bi-building"></i> Department</th>
+                            <th><i class="bi bi-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in emps %}
+                        <tr>
+                            <td class="fw-bold">{{ emp.empno }}</td>
+                            <td><a href="{% url 'emp-detail' emp.pk %}" class="text-decoration-none">{{ emp.ename }}</a></td>
+                            <td><span class="badge bg-secondary">{{ emp.job }}</span></td>
+                            <td class="text-success fw-bold">${{ emp.sal }}</td>
+                            <td>{{ emp.dept.dname }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a href="{% url 'emp-update' emp.pk %}" class="btn btn-outline-warning" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'emp-delete' emp.pk %}" class="btn btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="bi bi-info-circle"></i> No employees found
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

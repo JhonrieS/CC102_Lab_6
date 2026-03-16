@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Department detail</h2>
+<dl class="row">
+    <dt class="col-sm-2">ID</dt><dd class="col-sm-10">{{ object.deptno }}</dd>
+    <dt class="col-sm-2">Name</dt><dd class="col-sm-10">{{ object.dname }}</dd>
+    <dt class="col-sm-2">Location</dt><dd class="col-sm-10">{{ object.loc }}</dd>
+</dl>
+<a href="{% url 'dept-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'dept-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'dept-list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assignment detail</h2>
+<dl class="row">
+    <dt class="col-sm-2">Employee</dt><dd class="col-sm-10">{{ object.employee.ename }}</dd>
+    <dt class="col-sm-2">Project</dt><dd class="col-sm-10">{{ object.project.project_name }}</dd>
+    <dt class="col-sm-2">Role</dt><dd class="col-sm-10">{{ object.role }}</dd>
+    <dt class="col-sm-2">Rate</dt><dd class="col-sm-10">{{ object.rate }}</dd>
+    <dt class="col-sm-2">Mode of Payment</dt><dd class="col-sm-10">{{ object.get_mode_of_payment_display }}</dd>
+    <dt class="col-sm-2">Date Assigned</dt><dd class="col-sm-10">{{ object.date_assigned }}</dd>
+</dl>
+<a href="{% url 'assignment-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'assignment-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'assignment-list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}
